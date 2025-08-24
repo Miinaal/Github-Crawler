@@ -103,7 +103,13 @@ class GitHubRepoFetcher:
 
             while True:
                 print(f"Fetching: {search_query} | Total saved: {self.count}")
-                result = self.run_query(search_query, self.cursor)
+                try:
+                    result = self.run_query(search_query, self.cursor)
+                except:
+                    print(f"Error: {e}, sleeping 60s before retry...")
+                    time.sleep(60)
+                    continue  
+
                 repos = result["data"]["search"]["nodes"]
                 page_info = result["data"]["search"]["pageInfo"]
 
