@@ -24,9 +24,8 @@ jobs:
           --health-retries=5
 
     env:
-      # expose secret to the job as an env var
-      GITHUB_TOKEN: ${{ secrets.G_TOKEN }}
-      DB_HOST: localhost    # in Actions service containers are reachable at localhost
+      G_TOKEN: ${{ secrets.G_TOKEN }}
+      DB_HOST: localhost 
       DB_PORT: 5432
       DB_NAME: crawler
       DB_USER: postgres
