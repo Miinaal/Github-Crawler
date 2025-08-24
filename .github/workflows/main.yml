@@ -1,0 +1,53 @@
+name: Run crawler
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: minal
+          POSTGRES_DB: crawler
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      # expose secret to the job as an env var
+      GITHUB_TOKEN: ${{ secrets.G_TOKEN }}
+      DB_HOST: localhost    # in Actions service containers are reachable at localhost
+      DB_PORT: 5432
+      DB_NAME: crawler
+      DB_USER: postgres
+      DB_PASSWORD: minal
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Wait for Postgres
+        run: |
+          until pg_isready -h localhost -U postgres; do
+            sleep 2
+          done
+
+      - name: Run crawler
+        run: python main.py
