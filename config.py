@@ -1,4 +1,4 @@
-hostname = 'db'
+hostname = 'localhost'
 database = 'crawler'
 username = 'postgres'
 pwd = 'minal'
