@@ -105,7 +105,7 @@ class GitHubRepoFetcher:
                 print(f"Fetching: {search_query} | Total saved: {self.count}")
                 try:
                     result = self.run_query(search_query, self.cursor)
-                except:
+                except Exception as e:
                     print(f"Error: {e}, sleeping 60s before retry...")
                     time.sleep(60)
                     continue  
