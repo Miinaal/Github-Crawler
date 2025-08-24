@@ -7,7 +7,7 @@ from itertools import product
 from requests.exceptions import ReadTimeout, ConnectionError
 
 class GitHubRepoFetcher:
-    def __init__(self, token_env="GITHUB_TOKEN", output_file="repos.json", max_repos=100000):
+    def __init__(self, token_env="G_TOKEN", output_file="repos.json", max_repos=100000):
         load_dotenv()
         self.token = os.getenv(token_env)
         self.url = "https://api.github.com/graphql"
